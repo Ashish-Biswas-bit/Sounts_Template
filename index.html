@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scouts - Preparing young people with skills for life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --scout-blue: #0072CE;
+            --text-dark: #333333;
+            --text-grey: #555555;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --bg-purple: #5e2a9d;
+            --text-pink: #f8c8dc;
+            --text-white: #ffffff;
+            --squirrels-orange: #ff6b35;
+            --beavers-blue: #0066cc;
+            --cubs-green: #00a651;
+            --scouts-dark-green: #004d33;
+            --explorers-navy: #003366;
+            --network-black: #000000;
+            --icon-green: #1a5c3a;
+            --icon-yellow: #f4d03f;
+            --news-teal: #00838f;
+            --news-dark-teal: #006064;
+            --safeguard-yellow: #ffde00;
+            --safeguard-text: #333333;
+            --footer-purple: #5e2a9d;
+            --footer-light-purple: #7b4bb5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ==================== HEADER/NAVBAR ==================== */
+        header {
+            background-color: var(--bg-white);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-right: 40px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin-right: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            fill: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            color: var(--scout-blue);
+        }
+
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-left: 24px;
+        }
+
+        .action-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .action-link svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .separator {
+            width: 1px;
+            height: 24px;
+            background-color: var(--border-color);
+            margin: 0 8px;
+        }
+
+        .btn-donate {
+            background-color: var(--scout-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-donate:hover {
+            background-color: #005bb5;
+        }
+
+        .search-icon {
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-dark);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            background-color: var(--bg-purple);
+            width: 100%;
+            min-height: 650px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+            color: var(--text-white);
+        }
+
+        .content-left {
+            flex: 1;
+            max-width: 50%;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            color: var(--text-pink);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 32px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: var(--text-white);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-white);
+        }
+
+        .images-right {
+            flex: 1;
+            height: 500px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-card {
+            position: absolute;
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .photo-1 {
+            width: 280px;
+            height: 380px;
+            left: 10%;
+            top: 10%;
+            transform: rotate(-3deg);
+            z-index: 1;
+        }
+
+        .photo-2 {
+            width: 260px;
+            height: 340px;
+            left: 35%;
+            top: 25%;
+            transform: rotate(2deg);
+            z-index: 2;
+        }
+
+        .photo-3 {
+            width: 290px;
+            height: 390px;
+            left: 60%;
+            top: 5%;
+            transform: rotate(-1deg);
+            z-index: 3;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        .decorative-arrows {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .arrow {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 8px solid;
+        }
+
+        .arrow-down-left {
+            top: 0;
+            right: 0;
+            border-color: #3a1863;
+            border-top: none;
+            border-right: none;
+            transform: rotate(45deg);
+        }
+
+        .arrow-up-right {
+            top: 20px;
+            right: 20px;
+            border-color: #f8c8dc;
+            border-bottom: none;
+            border-left: none;
+            transform: rotate(45deg);
+        }
+        
+        .arrow-down-right {
+            top: 40px;
+            right: 0;
+            border-color: #3a1863;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+        }
+
+        /* ==================== AGE GROUPS SECTION ==================== */
+        .age-groups-section {
+            background-color: #f5f5f5;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+        }
+
+        .age-groups-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .age-card {
+            background: white;
+            padding: 24px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-width: 160px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .age-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .age-logo {
+            height: 50px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .age-logo svg {
+            height: 100%;
+            width: auto;
+        }
+
+        .age-range {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Age group specific colors */
+        .squirrels-logo { color: var(--squirrels-orange); }
+        .beavers-logo { color: var(--beavers-blue); }
+        .cubs-logo { color: var(--cubs-green); }
+        .scouts-logo { color: var(--scouts-dark-green); }
+        .explorers-logo { color: var(--explorers-navy); }
+        .network-logo { color: var(--network-black); }
+
+        /* ==================== FIND LOCAL GROUP SECTION ==================== */
+        .find-local-section {
+            background-color: var(--bg-purple);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .find-local-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-label {
+            display: block;
+            text-align: left;
+            color: var(--text-white);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .search-wrapper {
+            display: flex;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .search-btn {
+            background: #ff8c00;
+            border: none;
+            padding: 0 24px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #e67e00;
+        }
+
+        .search-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: white;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .location-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-white);
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 16px;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .location-btn:hover {
+            opacity: 0.9;
+        }
+
+        .location-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ==================== RUNNING SCOUTS SECTION ==================== */
+        .running-scouts-section {
+            background-color: #f5f5f5;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .running-scouts-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .running-scouts-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-grey);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .running-scouts-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .running-scouts-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            max-width: 140px;
+        }
+
+        .running-scouts-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background-color: var(--icon-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .running-scouts-item:hover .icon-circle {
+            background-color: #145032;
+        }
+
+        .icon-circle svg {
+            width: 50px;
+            height: 50px;
+            stroke: var(--icon-yellow);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .running-scouts-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        /* ==================== VOLUNTEER SECTION ==================== */
+        .volunteer-section {
+            display: flex;
+            background-color: var(--bg-white);
+            overflow: hidden;
+        }
+
+        .volunteer-content {
+            flex: 1;
+            background-color: var(--bg-purple);
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .volunteer-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .volunteer-description {
+            font-size: 1.1rem;
+            color: var(--text-white);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            opacity: 0.95;
+            max-width: 500px;
+        }
+
+        .volunteer-btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-white);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .volunteer-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-white);
+        }
+
+        .volunteer-image {
+            flex: 1;
+            min-height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1544367563-12123d8965cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* ==================== WHAT'S HAPPENING SECTION ==================== */
+        .whats-happening-section {
+            background-color: var(--news-teal);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .whats-happening-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 12px;
+        }
+
+        .whats-happening-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-white);
+            margin-bottom: 50px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .news-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 350px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 24px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .news-description {
+            font-size: 0.95rem;
+            color: var(--text-grey);
+            line-height: 1.6;
+        }
+
+        .view-all-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-white);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .view-all-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-white);
+        }
+
+        /* ==================== SAFEGUARDING SECTION ==================== */
+        .safeguarding-section {
+            background-color: var(--safeguard-yellow);
+            padding: 60px 80px;
+        }
+
+        .safeguarding-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .safeguarding-left h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--safeguard-text);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .safeguarding-emergency {
+            font-size: 1rem;
+            color: var(--safeguard-text);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .safeguarding-subsection {
+            margin-bottom: 30px;
+        }
+
+        .safeguarding-subsection h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--safeguard-text);
+            margin-bottom: 12px;
+        }
+
+        .safeguarding-subsection ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .safeguarding-subsection li {
+            font-size: 0.95rem;
+            color: var(--safeguard-text);
+            margin-bottom: 8px;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .safeguarding-subsection li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--safeguard-text);
+        }
+
+        .safeguarding-subsection a {
+            color: var(--safeguard-text);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .safeguarding-subsection a:hover {
+            text-decoration: none;
+        }
+
+        .safeguarding-right h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--safeguard-text);
+            margin-bottom: 12px;
+        }
+
+        .safeguarding-right ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .safeguarding-right li {
+            font-size: 0.95rem;
+            color: var(--safeguard-text);
+            margin-bottom: 8px;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .safeguarding-right li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--safeguard-text);
+        }
+
+        .safeguarding-right a {
+            color: var(--safeguard-text);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .safeguarding-right a:hover {
+            text-decoration: none;
+        }
+
+        .out-of-hours {
+            margin-top: 30px;
+        }
+
+        .out-of-hours h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--safeguard-text);
+            margin-bottom: 12px;
+        }
+
+        .out-of-hours p {
+            font-size: 0.95rem;
+            color: var(--safeguard-text);
+            line-height: 1.6;
+        }
+
+        .ceop-badge {
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .ceop-badge img {
+            height: 50px;
+            border-radius: 4px;
+        }
+
+        /* ==================== SUPPORTERS SECTION ==================== */
+        .supporters-section {
+            background-color: var(--bg-white);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .supporters-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 50px;
+        }
+
+        .supporters-carousel {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+            /* -webkit-overflow-scrolling removed for compatibility */
+        }
+
+        .supporters-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .supporters-carousel::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .supporters-carousel::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .supporters-carousel::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .supporter-logo {
+            flex: 0 0 auto;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 30px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .supporter-logo:hover {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .supporter-logo svg {
+            height: 100%;
+            width: auto;
+            max-width: 180px;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--scout-blue);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background-color: #005bb5;
+        }
+
+        .carousel-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: white;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: var(--footer-purple);
+            color: var(--text-white);
+            padding: 60px 40px 30px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-logo svg {
+            width: 80px;
+            height: 80px;
+            fill: white;
+        }
+
+        .footer-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-social {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .footer-social-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--footer-purple);
+        }
+
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-legal {
+            max-width: 600px;
+        }
+
+        .footer-legal p {
+            margin-bottom: 5px;
+        }
+
+        .footer-legal a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer-legal a:hover {
+            text-decoration: none;
+        }
+
+        .footer-investors {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .investors-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .investors-tagline {
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 16px 20px;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                padding: 40px 20px;
+                text-align: center;
+            }
+            
+            .content-left {
+                max-width: 100%;
+                margin-bottom: 40px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .button-group {
+                justify-content: center;
+            }
+            
+            .images-right {
+                width: 100%;
+                height: 400px;
+            }
+            
+            .photo-1 { left: 5%; width: 220px; height: 300px; }
+            .photo-2 { left: 30%; width: 200px; height: 260px; }
+            .photo-3 { left: 55%; width: 220px; height: 300px; }
+
+            .age-groups-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .age-card {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .running-scouts-grid {
+                gap: 30px;
+            }
+
+            .running-scouts-item {
+                max-width: 120px;
+            }
+
+            .icon-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .icon-circle svg {
+                width: 40px;
+                height: 40px;
+            }
+
+            .volunteer-section {
+                flex-direction: column;
+            }
+
+            .volunteer-content {
+                padding: 40px 30px;
+            }
+
+            .volunteer-title {
+                font-size: 2.5rem;
+            }
+
+            .volunteer-image {
+                min-height: 300px;
+            }
+
+            .news-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .news-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .safeguarding-section {
+                padding: 40px 30px;
+            }
+
+            .safeguarding-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .safeguarding-left h2 {
+                font-size: 2rem;
+            }
+
+            .supporter-logo {
+                height: 60px;
+                padding: 0 20px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-logo {
+                align-items: center;
+            }
+
+            .footer-social {
+                align-items: center;
+            }
+
+            .footer-links-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .footer-legal {
+                max-width: 100%;
+            }
+
+            .footer-investors {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER/NAVBAR ==================== -->
+    <header>
+        <div class="logo-container">
+            <span class="logo-text">Scouts</span>
+            <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 C50 5 35 25 35 45 C35 55 42 60 50 60 C58 60 65 55 65 45 C65 25 50 5 50 5 Z M50 60 C40 60 30 70 30 85 L30 95 L45 95 L45 85 C45 80 48 75 50 75 C52 75 55 80 55 85 L55 95 L70 95 L70 85 C70 70 60 60 50 60 Z M25 50 L15 60 L25 70 L35 60 L25 50 Z M75 50 L85 60 L75 70 L65 60 L75 50 Z" fill="currentColor" />
+            </svg>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#" class="nav-item">Join Scouts</a>
+            <a href="#" class="nav-item">Info for parents</a>
+            <a href="#" class="nav-item">Info for volunteers</a>
+            <a href="#" class="nav-item">About us</a>
+            <a href="#" class="nav-item">Our adventure centres</a>
+        </nav>
+
+        <div class="right-actions">
+            <a href="#" class="action-link">
+                Shop
+                <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </a>
+
+            <div class="separator"></div>
+
+            <a href="#" class="action-link">
+                Sign in
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+
+            <a href="#" class="btn-donate">Donate</a>
+
+            <svg class="search-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="hero-section">
+            <div class="content-left">
+                <h1>Preparing young people with skills for life</h1>
+                <p class="subtitle">Are you ready to join the adventure?</p>
+                <div class="button-group">
+                    <a href="#" class="btn">Volunteer</a>
+                    <a href="#" class="btn">Join Scouts</a>
+                </div>
+            </div>
+
+            <div class="images-right">
+                <div class="decorative-arrows">
+                    <div class="arrow arrow-down-left"></div>
+                    <div class="arrow arrow-up-right"></div>
+                    <div class="arrow arrow-down-right"></div>
+                </div>
+
+                <div class="photo-card photo-1">
+                    <img src="https://image.qwenlm.ai/public_source/f85c91fa-4770-4ad1-899c-be274fe8da13/113986881-7d2b-49fc-8747-68088040c435.png" alt="Scout climbing">
+                </div>
+
+                <div class="photo-card photo-2">
+                    <img src="https://image.qwenlm.ai/public_source/f85c91fa-4770-4ad1-899c-be274fe8da13/1593eb3ff-f0b1-43c8-bdf4-be39c2bbdd94.png" alt="Scouts rafting">
+                </div>
+
+                <div class="photo-card photo-3">
+                    <img src="https://image.qwenlm.ai/public_source/f85c91fa-4770-4ad1-899c-be274fe8da13/1297cf4ce-db3e-41e5-ab4e-0fbbd6db7309.png" alt="Scout portrait">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AGE GROUPS SECTION ==================== -->
+        <section class="age-groups-section">
+            <h2 class="section-title">Explore our age groups</h2>
+            
+            <div class="age-groups-grid">
+                <!-- Squirrels -->
+                <div class="age-card">
+                    <div class="age-logo squirrels-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="800" class="squirrels-logo-text">Squirrels</text>
+                            <circle cx="8" cy="20" r="6" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="age-range">4–6 years</div>
+                </div>
+
+                <!-- Beavers -->
+                <div class="age-card">
+                    <div class="age-logo beavers-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="800" class="beavers-logo-text">BEAVERS</text>
+                        </svg>
+                    </div>
+                    <div class="age-range">6–8 years</div>
+                </div>
+
+                <!-- Cubs -->
+                <div class="age-card">
+                    <div class="age-logo cubs-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="45" font-family="Arial, sans-serif" font-size="36" font-weight="800" class="cubs-logo-text">cubs</text>
+                        </svg>
+                    </div>
+                    <div class="age-range">8–10½ years</div>
+                </div>
+
+                <!-- Scouts -->
+                <div class="age-card">
+                    <div class="age-logo scouts-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="800">SCOUTS</text>
+                        </svg>
+                    </div>
+                    <div class="age-range">10½–14 years</div>
+                </div>
+
+                <!-- Explorers -->
+                <div class="age-card">
+                    <div class="age-logo explorers-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="40" font-family="Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="4">EXPLORERS</text>
+                        </svg>
+                    </div>
+                    <div class="age-range">14–18 years</div>
+                </div>
+
+                <!-- Network -->
+                <div class="age-card">
+                    <div class="age-logo network-logo">
+                        <svg viewBox="0 0 200 60" fill="currentColor">
+                            <text x="10" y="42" font-family="Arial, sans-serif" font-size="32" font-weight="700">network</text>
+                        </svg>
+                    </div>
+                    <div class="age-range">18–25 years</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FIND LOCAL GROUP SECTION ==================== -->
+        <section class="find-local-section">
+            <h2 class="find-local-title">Find your local group</h2>
+            
+            <div class="search-container">
+                <label class="search-label">Postcode or place name</label>
+                <div class="search-wrapper">
+                    <input type="text" class="search-input" placeholder="e.g. E4 7QW or Gilwell Park">
+                    <button class="search-btn">
+                        <svg viewBox="0 0 24 24" aria-label="Search">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+                <button class="location-btn">
+                    Use your location
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== RUNNING SCOUTS SECTION ==================== -->
+        <section class="running-scouts-section">
+            <h2 class="running-scouts-title">Running Scouts</h2>
+            <p class="running-scouts-subtitle">Useful information to help you run your section smoothly</p>
+            
+            <div class="running-scouts-grid">
+                <!-- Activities -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="25" y="20" width="50" height="60" rx="5" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M35 20 L35 35 L65 35 L65 20" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <circle cx="50" cy="50" r="8" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <line x1="30" y1="40" x2="30" y2="70" stroke="currentColor" stroke-width="3"/>
+                            <line x1="70" y1="40" x2="70" y2="70" stroke="currentColor" stroke-width="3"/>
+                            <line x1="30" y1="55" x2="40" y2="55" stroke="currentColor" stroke-width="3"/>
+                            <line x1="60" y1="55" x2="70" y2="55" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Activities</span>
+                </div>
+
+                <!-- Changes to volunteering -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="40" cy="35" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M28 55 Q28 75 40 75 Q52 75 52 55" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <circle cx="65" cy="55" r="10" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M55 70 Q55 85 65 85 Q75 85 75 70" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M52 35 Q60 25 70 25" stroke="currentColor" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Changes to volunteering</span>
+                </div>
+
+                <!-- Badges -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="30" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M45 25 L50 30 L55 25" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="60" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M30 55 L35 60 L40 55 L35 65" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="65" cy="60" r="15" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <circle cx="65" cy="60" r="8" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M60 60 L65 60 L70 60" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Badges</span>
+                </div>
+
+                <!-- Policy Organisation & Rules -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="25" y="15" width="45" height="60" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <rect x="30" y="20" width="35" height="50" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="30" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="45" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="60" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <line x1="42" y1="30" x2="60" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <line x1="42" y1="45" x2="60" y2="45" stroke="currentColor" stroke-width="2"/>
+                            <line x1="42" y1="60" x2="60" y2="60" stroke="currentColor" stroke-width="2"/>
+                            <path d="M65 55 L75 65 L85 50" stroke="currentColor" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Policy Organisation & Rules</span>
+                </div>
+
+                <!-- Learning -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="35" cy="40" r="12" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M23 60 Q23 80 35 80 Q47 80 47 60" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <rect x="50" y="20" width="35" height="50" rx="3" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <line x1="55" y1="30" x2="80" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <line x1="55" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="2"/>
+                            <line x1="55" y1="50" x2="75" y2="50" stroke="currentColor" stroke-width="2"/>
+                            <line x1="55" y1="60" x2="75" y2="60" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Learning</span>
+                </div>
+
+                <!-- Nights Away and Camping -->
+                <div class="running-scouts-item">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M25 70 L50 30 L75 70" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M35 70 L50 45 L65 70" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <line x1="75" y1="30" x2="85" y2="30" stroke="currentColor" stroke-width="3"/>
+                            <circle cx="85" cy="30" r="5" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M50 70 L50 80" stroke="currentColor" stroke-width="3"/>
+                            <line x1="40" y1="80" x2="60" y2="80" stroke="currentColor" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span class="running-scouts-label">Nights Away and Camping</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VOLUNTEER SECTION ==================== -->
+        <section class="volunteer-section">
+            <div class="volunteer-content">
+                <h2 class="volunteer-title">Volunteer with Scouts</h2>
+                <p class="volunteer-description">Giving back will improve your wellbeing, equip you with skills for the future, and help you make a positive impact on the lives of young people.</p>
+                <a href="#" class="volunteer-btn">Find out more</a>
+            </div>
+            <div class="volunteer-image"></div>
+        </section>
+
+        <!-- ==================== WHAT'S HAPPENING SECTION ==================== -->
+        <section class="whats-happening-section">
+            <h2 class="whats-happening-title">What's happening</h2>
+            <p class="whats-happening-subtitle">All the latest news for you and your Scouts</p>
+            
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Camping tent" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">Let's keep nights away accessible for all</h3>
+                        <p class="news-description">We're deeply concerned about a proposed new Mayoral power to create visitor levies on overnight stays in England.</p>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Lucy Spraggan" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">Announcing Lucy Spraggan as a new Scouts Ambassador</h3>
+                        <p class="news-description">We're thrilled to announce singer and songwriter Lucy Spraggan as our newest Scouts Ambassador.</p>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Scout volunteer" class="news-image">
+                    <div class="news-content">
+                        <h3 class="news-title">Help us find The Chief Scout's Unsung Heroes 2026</h3>
+                        <p class="news-description">Dwayne Fields and his team of young judges are looking for 20 young people aged 4-24 who've gone above and beyond.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="view-all-btn">View all</a>
+        </section>
+
+        <!-- ==================== SAFEGUARDING SECTION ==================== -->
+        <section class="safeguarding-section">
+            <div class="safeguarding-container">
+                <div class="safeguarding-left">
+                    <h2>Safeguarding and safety at Scouts</h2>
+                    <p class="safeguarding-emergency">If there is an immediate risk of harm call 999 or 112. Tell us you have done this.</p>
+                    
+                    <div class="safeguarding-subsection">
+                        <h3>Reporting safety incidents, illness and emergencies</h3>
+                        <ul>
+                            <li>Report it using our <a href="#">online reporting form</a></li>
+                            <li>Email <a href="mailto:safety@scouts.org.uk">safety@scouts.org.uk</a></li>
+                            <li>Follow <a href="#">the Purple Card</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="safeguarding-right">
+                    <div class="safeguarding-subsection">
+                        <h3>Reporting safeguarding concerns</h3>
+                        <ul>
+                            <li>Report it using our <a href="#">online safeguarding reporting form</a></li>
+                            <li>Call +44 (0)20 8433 7164 (9am – 5pm weekdays)</li>
+                            <li>Email <a href="mailto:safeguarding@scouts.org.uk">safeguarding@scouts.org.uk</a></li>
+                            <li>Follow <a href="#">the Yellow Card</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="out-of-hours">
+                        <h3>Out of hours</h3>
+                        <p>Call 0345 300 1818 (local rate) or +44 (0)20 8433 7100 to speak to the on duty Critical Incident Manager, Safeguarding Officer or Media Officer.</p>
+                    </div>
+
+                    <div class="ceop-badge">
+                        <img src="https://www.ceop.police.uk/images/ceop-logo.png" alt="CEOP Internet Safety">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SUPPORTERS SECTION ==================== -->
+        <section class="supporters-section">
+            <h2 class="supporters-title">Our supporters</h2>
+            
+            <div class="supporters-carousel" id="supportersCarousel">
+                <!-- Royal Air Force -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <circle cx="25" cy="30" r="12" fill="#00247d"/>
+                        <circle cx="25" cy="30" r="8" fill="#cf142b"/>
+                        <circle cx="25" cy="30" r="4" fill="#ffffff"/>
+                        <text x="45" y="35" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#00247d">ROYAL</text>
+                        <text x="45" y="50" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#00247d">AIR FORCE</text>
+                    </svg>
+                </div>
+
+                <!-- UK Space Agency -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <path d="M15 30 L35 20 L35 40 Z" fill="#cf142b"/>
+                        <path d="M35 20 L55 30 L35 40 Z" fill="#00247d"/>
+                        <text x="65" y="28" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#cf142b">UK SPACE</text>
+                        <text x="65" y="45" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#00247d">AGENCY</text>
+                    </svg>
+                </div>
+
+                <!-- Victorinox -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <path d="M20 20 L30 20 L30 40 L20 40 Z" fill="#cf142b"/>
+                        <text x="22" y="35" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">+</text>
+                        <text x="45" y="35" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#333333">VICTORINOX</text>
+                    </svg>
+                </div>
+
+                <!-- Aziz Foundation -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <text x="10" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#333333">AZIZ</text>
+                        <text x="85" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="300" fill="#333333">F</text>
+                    </svg>
+                </div>
+
+                <!-- Islamic Relief Worldwide -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <rect x="10" y="15" width="40" height="30" fill="#0066cc"/>
+                        <text x="55" y="30" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0066cc">Islamic Relief</text>
+                        <text x="55" y="42" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0066cc">Worldwide</text>
+                    </svg>
+                </div>
+
+                <!-- Pears Foundation -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <text x="10" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8bc63e">Pears</text>
+                        <text x="10" y="45" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#333333">Foundation</text>
+                    </svg>
+                </div>
+
+                <!-- Trinity House -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <rect x="15" y="15" width="30" height="30" fill="none" stroke="#333333" stroke-width="2"/>
+                        <text x="55" y="35" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#333333">TRINITY HOUSE</text>
+                    </svg>
+                </div>
+
+                <!-- HSBC UK -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <path d="M15 25 L25 30 L15 35 L25 40 L35 35 L25 30 L35 25 L25 20 Z" fill="#db0011"/>
+                        <text x="45" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">HSBC</text>
+                        <text x="85" y="30" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#333333">UK</text>
+                    </svg>
+                </div>
+
+                <!-- GO Outdoors -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <text x="10" y="30" font-family="Arial, sans-serif" font-size="28" font-weight="800" fill="#333333">GO</text>
+                        <text x="10" y="48" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#333333">Outdoors</text>
+                    </svg>
+                </div>
+
+                <!-- Pets at Home -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <text x="10" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#00a651" class="pets-logo-text">Pets</text>
+                    </svg>
+                </div>
+
+                <!-- Royal Navy -->
+                <div class="supporter-logo">
+                    <svg viewBox="0 0 200 60">
+                        <rect x="10" y="15" width="40" height="30" fill="#00247d"/>
+                        <path d="M15 20 L45 20 L45 35 L15 35 Z" fill="#ffffff"/>
+                        <path d="M15 20 L45 35 M45 20 L15 35" stroke="#cf142b" stroke-width="3"/>
+                        <text x="55" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">ROYAL</text>
+                        <text x="55" y="45" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">NAVY</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="carousel-nav">
+                <button class="carousel-btn" id="prevBtn">
+                    <svg viewBox="0 0 24 24" aria-label="Previous">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button class="carousel-btn" id="nextBtn">
+                    <svg viewBox="0 0 24 24" aria-label="Next">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M50 5 C50 5 35 25 35 45 C35 55 42 60 50 60 C58 60 65 55 65 45 C65 25 50 5 50 5 Z M50 60 C40 60 30 70 30 85 L30 95 L45 95 L45 85 C45 80 48 75 50 75 C52 75 55 80 55 85 L55 95 L70 95 L70 85 C70 70 60 60 50 60 Z M25 50 L15 60 L25 70 L35 60 L25 50 Z M75 50 L85 60 L75 70 L65 60 L75 50 Z" fill="currentColor" />
+                    </svg>
+                    <span class="footer-logo-text">Scouts</span>
+                </div>
+
+                <div class="footer-social">
+                    <span class="footer-social-label">Follow us</span>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="X">
+                            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0-1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"/></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>Get involved</h4>
+                    <ul>
+                        <li><a href="#">Volunteer with us</a></li>
+                        <li><a href="#">Find a local group</a></li>
+                        <li><a href="#">Work with us</a></li>
+                        <li><a href="#">Changes to Scouts</a></li>
+                        <li><a href="#">Donate to Scouts</a></li>
+                        <li><a href="#">Read our policies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Use our services</h4>
+                    <ul>
+                        <li><a href="#">Our Scout Store</a></li>
+                        <li><a href="#">Our Activity Centres</a></li>
+                        <li><a href="#">Unity Insurance Services</a></li>
+                        <li><a href="#">Our Brand Centre</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Look wider</h4>
+                    <ul>
+                        <li><a href="#">Scouts Scotland</a></li>
+                        <li><a href="#">Scouts Cymru</a></li>
+                        <li><a href="#">Scouts NI</a></li>
+                        <li><a href="#">World Scouting</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact us</h4>
+                    <ul>
+                        <li><a href="#">Chat with us</a></li>
+                        <li><a href="mailto:support@scouts.org.uk">support@scouts.org.uk</a></li>
+                        <li><a href="#">Find us</a></li>
+                        <li><a href="#">What to do in an emergency</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>© Copyright The Scout Association 2025. All Rights Reserved.</p>
+                    <p>Charity numbers: 306101 (England and Wales) and SC038437 (Scotland).</p>
+                    <p>Registered address: The Scout Association, Gilwell Park, Chingford, London, E4 7QW</p>
+                    <p>
+                        <a href="#">Terms and Conditions</a>, 
+                        <a href="#">Data Protection Policy</a>, 
+                        <a href="#">Cookie Policy</a> and 
+                        <a href="#">Site Map</a>
+                    </p>
+                </div>
+
+                <div class="footer-investors">
+                    <div class="investors-logo">INVESTORS IN PEOPLE™</div>
+                    <div class="investors-tagline">We invest in people <span class="gold-tag">Gold</span></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        const carousel = document.getElementById('supportersCarousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        prevBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
+

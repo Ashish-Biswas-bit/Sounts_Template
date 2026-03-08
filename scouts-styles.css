@@ -1,0 +1,43 @@
+/* scouts-styles.css: External styles for Scouts website */
+/* Inline SVG text styles moved from HTML */
+.squirrels-logo-text {
+  font-style: italic;
+}
+.beavers-logo-text {
+  letter-spacing: 2px;
+}
+.cubs-logo-text {
+  font-style: italic;
+}
+
+.pets-logo-text {
+  font-style: italic;
+  fill: #00a651;
+}
+
+.gold-tag {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.squirrels-logo text {
+  font-style: italic;
+}
+
+.beavers-logo text {
+  letter-spacing: 2px;
+}
+
+.cubs-logo text {
+  font-style: italic;
+}
+
+.pets-logo text {
+  font-style: italic;
+  fill: #00a651;
+}
+
+.investors-tagline {
+  font-weight: 600;
+  opacity: 0.7;
+}
